@@ -72,13 +72,13 @@ jobs:
             libxinerama1 libxcursor1 unzip curl
 
       - name: Install JDK 21 for Mihon compatibility layer
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
 
       - name: Install JDK 17 for upstream Gradle build
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
@@ -144,7 +144,7 @@ jobs:
           sha256sum Kototoro-app.tar.gz
 
       - name: Upload Linux app image
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: kototoro-linux-app
           path: Kototoro-app.tar.gz
@@ -153,7 +153,7 @@ jobs:
 
       - name: Upload test diagnostics on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: linux-build-logs
           path: |
@@ -179,7 +179,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Fetch the cloud-built Linux application
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: kototoro-linux-app
           path: arch
@@ -198,7 +198,7 @@ jobs:
           ls -lh ./*.pkg.tar.zst
 
       - name: Deliver native Arch package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Kototoro-Arch-HiDPI
           path: arch/*.pkg.tar.zst
