@@ -10,9 +10,11 @@
  import androidx.compose.ui.unit.dp
  import androidx.compose.ui.window.Window
  import androidx.compose.ui.window.application
-@@ -105,8 +107,26 @@
+@@ -106,10 +108,28 @@
              window.minimumSize = Dimension(920, 620)
              val owner = controller
+             val appearance = owner?.state?.collectAsState()?.value?.appearance ?: DesktopAppearance.SYSTEM
+             DesktopWindowChrome(window, appearance)
              val fullscreen = rememberDesktopFullscreen(window, windowState)
 -            if (owner == null) DesktopStartup(startupError) else DesktopApp(owner, closing,
 -                fullscreen = fullscreen.active, onToggleFullscreen = fullscreen::toggle, onExitRequest = requestExit)
